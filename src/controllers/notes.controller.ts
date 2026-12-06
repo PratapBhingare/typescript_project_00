@@ -33,3 +33,14 @@ export async function getNoteController(
 
   return;
 }
+
+export async function getAllNotesController(
+  req: Request,
+  res: Response
+) {
+  const notes = await noteDao.listNotes();
+
+  sendResponse(res, 200, "Got all notes", notes);
+
+  return;
+}
