@@ -1,8 +1,12 @@
 import { Router } from "express";
-import { createNote } from "../controllers/notes.controller.js";
+import {
+  createNoteController,
+  getNoteController,
+} from "../controllers/notes.controller.js";
 
 const router = Router();
 
-router.post("/", createNote);
+router.post("/", createNoteController);
+router.get("/:id", getNoteController);
 
 export default router;
