@@ -1,5 +1,4 @@
 import type { Request, Response, NextFunction } from "express";
-import { sendResponse } from "./response.util.js";
 
 export function asyncHandler<T = Record<string, unknown>>(
   controller: (
@@ -12,7 +11,7 @@ export function asyncHandler<T = Record<string, unknown>>(
     try {
       controller(req, res, next);
     } catch (error) {
-      sendResponse(res, 500, "internal server error");
+      res.status(500).json({ error: "Internal Server Error" });
     }
   };
 }
